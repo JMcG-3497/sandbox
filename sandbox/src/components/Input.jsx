@@ -1,3 +1,4 @@
+/*
 import { styled } from 'styled-components';
 
 const Label = styled.label`
@@ -20,12 +21,23 @@ const Input = styled.input`
   border-radius: 0.25rem;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 `;
+*/
 
 export default function CustomInput({ label, invalid, ...props }) {
+  let labelClasses = block mb-2 text-xs font-bold uppercase tracking-wide text-gray-500;
+  let inputClasses = w-full p-3 leading-normal bg-gray-200 text-gray-700 border border-gray-300 rounded shadow-sm;
+  if (invalid) {
+    labelClasses += ' text-red-400';
+    inputClasses += ' border-red-300 bg-red-100 text-red-500';
+  }
+  else {
+    labelClasses += ' text-stone-400';
+    inputClasses += ' border-stone-300 bg-gray-200 text-gray-700';
+  }
   return (
     <p>
-      <Label $invalid={invalid}>{label}</Label>
-      <Input $invalid={invalid} {...props} />
+      <Label className={labelClasses}>{label}</Label>
+      <Input className={inputClasses} {...props} />
     </p>
   );
 }
